@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crescent Covenant CIC — UK Charity Consultancy</title>
+<meta name="description" content="Crescent Covenant CIC is a UK charity consultancy offering strategic advice, governance, fundraising and digital services to registered charities and foundations." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Crescent Covenant CIC — UK Charity Consultancy" />
+<meta property="og:description" content="Independent advisory firm working quietly with UK charities on strategy, governance, funding and operating model." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Playfair Display', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+          light: 'hsl(var(--primary-light))',
+          dark: 'hsl(var(--primary-dark))',
+          glow: 'hsl(var(--primary-glow))',
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
+        },
+        border: 'hsl(var(--border))',
+      },
+      boxShadow: {
+        card: '0 1px 3px 0 rgba(0,0,0,.06), 0 1px 2px -1px rgba(0,0,0,.04)',
+        elevated: '0 4px 24px -4px rgba(0,0,0,.12), 0 2px 8px -2px rgba(0,0,0,.06)',
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  :root {
+    --background: 30 20% 99%;
+    --foreground: 220 20% 8%;
+    --primary: 213 55% 22%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 213 50% 36%;
+    --primary-dark: 213 65% 14%;
+    --primary-glow: 213 55% 46%;
+    --secondary: 30 18% 96%;
+    --secondary-foreground: 220 20% 8%;
+    --muted: 30 12% 93%;
+    --muted-foreground: 215 14% 48%;
+    --accent: 37 72% 50%;
+    --accent-foreground: 220 20% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 8%;
+    --border: 30 18% 86%;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+  /* ─── Gradient utilities ─────────────────────────────────────── */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary-dark)) 0%, hsl(var(--primary)) 60%, hsl(var(--primary-light)) 100%);
+  }
+
+  /* ─── Animations ─────────────────────────────────────────────── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(30, 80, 150, 0.4); }
+    50%       { box-shadow: 0 0 0 12px rgba(30, 80, 150, 0); }
+  }
+  @keyframes counterSpin {
+    from { transform: rotateX(90deg); }
+    to   { transform: rotateX(0deg); }
+  }
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes slideOutLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
+  .animate-pulse-glow { animation: pulseGlow 2s infinite; }
+
+  .in-view { animation: fadeInUp 0.6s ease-out forwards; }
+  .in-view-left { animation: fadeInLeft 0.6s ease-out forwards; }
+
+  .fade-up { opacity: 0; }
+  .fade-up.visible { animation: fadeInUp 0.6s ease-out forwards; }
+
+  /* ─── Navbar ─────────────────────────────────────────────────── */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+  #navbar.scrolled {
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+    border-bottom-color: hsl(var(--border));
+  }
+
+  /* ─── Mega Menu ───────────────────────────────────────────────── */
+  .mega-menu {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: white;
+    border-top: 2px solid hsl(var(--primary));
+    border-bottom: 1px solid hsl(var(--border));
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.25s ease;
+    z-index: 100;
+  }
+  .nav-item:hover .mega-menu,
+  .mega-menu:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* ─── Left Drawer (Desktop Hamburger) ────────────────────────── */
+  #left-drawer {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 380px;
+    max-width: 90vw;
+    background: white;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+    border-right: 1px solid hsl(var(--border));
+    box-shadow: 4px 0 40px rgba(0,0,0,0.15);
+  }
+  #left-drawer.open { transform: translateX(0); }
+
+  #drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 199;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s;
+  }
+  #drawer-overlay.open { opacity: 1; visibility: visible; }
+
+  /* ─── Mobile Menu ─────────────────────────────────────────────── */
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: white;
+    z-index: 150;
+    overflow-y: auto;
+  }
+  #mobile-menu.open { display: block; }
+
+  /* ─── Details / Summary (FAQ) ────────────────────────────────── */
+  details summary { list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform 0.3s; }
+
+  /* ─── Footnote panels ────────────────────────────────────────── */
+  .footnote-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s;
+    opacity: 0;
+  }
+  .footnote-panel.open {
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  /* ─── Search input ────────────────────────────────────────────── */
+  input:focus, textarea:focus { outline: none; }
+
+  /* ─── Drawer sub-menu ─────────────────────────────────────────── */
+  .drawer-sub { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .drawer-sub.open { max-height: 600px; }
+
+  /* ─── Image hover zoom ────────────────────────────────────────── */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img { transition: transform 0.7s ease; }
+  .img-zoom:hover img { transform: scale(1.04); }
+
+  /* ─── Container ───────────────────────────────────────────────── */
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--secondary)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- NAVBAR -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container px-6 mx-auto">
+    <div class="flex items-center justify-between h-16 md:h-20">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 flex-shrink-0">
+        <div class="w-8 h-8 flex-shrink-0">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C24.5 36 28.5 34.1 31.4 31.1C29.1 31.6 26.6 31.2 24.4 29.8C18.9 26.4 17.1 19.1 20.5 13.6C22.2 10.8 24.9 9 27.9 8.3C25.5 5.7 22.9 4 20 4Z" fill="hsl(var(--primary))"/>
+            <path d="M31.4 31.1C33.5 28.8 35 25.6 35 22C35 15.4 30.3 9.9 24 8.4C24 8.4 25 9.8 25 11C25 14.5 22.5 18 18.5 18C17.5 18 16.5 17.8 15.6 17.4C15.2 19.5 15.5 21.8 16.7 23.8C20.1 29.3 27.5 31.1 33 27.7C32.5 28.9 31.4 31.1 31.4 31.1Z" fill="hsl(var(--accent))"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-foreground text-base tracking-tight leading-none block">Crescent Covenant</span>
+          <span class="text-muted-foreground text-[10px] uppercase tracking-[0.25em] font-medium">CIC · Charity Advisory</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-0">
+
+        <!-- Hamburger (desktop) -->
+        <button id="drawer-btn" class="flex items-center justify-center w-10 h-10 mr-2 text-foreground hover:text-primary transition-colors" aria-label="Open navigation drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect y="3" width="20" height="2" fill="currentColor"/>
+            <rect y="9" width="14" height="2" fill="currentColor"/>
+            <rect y="15" width="17" height="2" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <!-- Mega nav items -->
+        <div class="nav-item relative">
+          <button class="flex items-center gap-1 px-4 py-2 text-foreground font-semibold text-[12px] uppercase tracking-[0.18em] hover:text-primary transition-colors">
+            What We Do
+            <svg width="12" height="12" viewBox="0 0 12 12" class="mt-0.5"><path d="M3 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega-menu">
+            <div class="container mx-auto px-6 py-10">
+              <div class="grid grid-cols-4 gap-8">
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Advisory Practice</p>
+                  <ul class="space-y-3">
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Charity Governance Reviews</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Strategic Planning</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Funding Strategy</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Impact Measurement</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Operating Model Reviews</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Specialist Services</p>
+                  <ul class="space-y-3">
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent flex-shrink-0"></span>Safeguarding Policy</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent flex-shrink-0"></span>GDPR & Data Protection</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent flex-shrink-0"></span>Crisis Management</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent flex-shrink-0"></span>Charity Mergers</a></li>
+                    <li><a href="#services" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent flex-shrink-0"></span>International Advisory</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Digital Capabilities</p>
+                  <ul class="space-y-3">
+                    <li><a href="#digital" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0"></span>Web Design & Development</a></li>
+                    <li><a href="#digital" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0"></span>CRM Implementation</a></li>
+                    <li><a href="#digital" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0"></span>Internal Tools & Portals</a></li>
+                    <li><a href="#digital" class="text-foreground text-sm hover:text-primary transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-muted-foreground flex-shrink-0"></span>Digital Transformation</a></li>
+                  </ul>
+                </div>
+                <div class="bg-secondary rounded-xl p-5">
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-3">Featured Service</p>
+                  <h3 class="font-display text-foreground text-lg leading-snug mb-2">Governance under closer regulator scrutiny</h3>
+                  <p class="text-muted-foreground text-xs leading-relaxed mb-4">Trustees are being asked to demonstrate active oversight. We support boards through structured review.</p>
+                  <a href="#services" class="text-primary text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-primary pb-0.5 hover:opacity-80 transition-opacity">Read more ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item relative">
+          <button class="flex items-center gap-1 px-4 py-2 text-foreground font-semibold text-[12px] uppercase tracking-[0.18em] hover:text-primary transition-colors">
+            Sectors
+            <svg width="12" height="12" viewBox="0 0 12 12" class="mt-0.5"><path d="M3 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega-menu">
+            <div class="container mx-auto px-6 py-8">
+              <div class="grid grid-cols-3 gap-8">
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Practice Areas</p>
+                  <ul class="space-y-3">
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Health &amp; Wellbeing</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Education &amp; Youth</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Arts &amp; Heritage</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Environment &amp; Conservation</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Housing &amp; Homelessness</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">International Development</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Faith &amp; Community</a></li>
+                    <li><a href="#spotlight" class="text-foreground text-sm hover:text-primary transition-colors">Adult Social Care</a></li>
+                  </ul>
+                </div>
+                <div class="col-span-2">
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Sector Spotlight</p>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="img-zoom rounded-lg overflow-hidden relative h-28">
+                      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80" alt="Health" class="w-full h-full object-cover" loading="lazy"/>
+                      <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent flex items-end p-3">
+                        <span class="text-white text-xs font-semibold">Health &amp; Wellbeing</span>
+                      </div>
+                    </div>
+                    <div class="img-zoom rounded-lg overflow-hidden relative h-28">
+                      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80" alt="Education" class="w-full h-full object-cover" loading="lazy"/>
+                      <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent flex items-end p-3">
+                        <span class="text-white text-xs font-semibold">Education &amp; Youth</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item relative">
+          <button class="flex items-center gap-1 px-4 py-2 text-foreground font-semibold text-[12px] uppercase tracking-[0.18em] hover:text-primary transition-colors">
+            Insights
+            <svg width="12" height="12" viewBox="0 0 12 12" class="mt-0.5"><path d="M3 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega-menu" style="width:500px; left:auto; right:0;">
+            <div class="p-8">
+              <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-5">Latest Thinking</p>
+              <div class="space-y-4">
+                <a href="#insights-section" class="block group border-b border-border pb-4">
+                  <span class="text-[10px] text-accent font-semibold uppercase tracking-widest">Governance</span>
+                  <h4 class="font-display text-foreground text-base mt-1 group-hover:text-primary transition-colors">Navigating the 2026 Charity Commission Regulatory Changes</h4>
+                </a>
+                <a href="#insights-section" class="block group border-b border-border pb-4">
+                  <span class="text-[10px] text-accent font-semibold uppercase tracking-widest">Fundraising</span>
+                  <h4 class="font-display text-foreground text-base mt-1 group-hover:text-primary transition-colors">The Future of Digital Fundraising in the UK Charity Sector</h4>
+                </a>
+                <a href="#insights-section" class="block group">
+                  <span class="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest">Leadership</span>
+                  <h4 class="font-display text-foreground text-base mt-1 group-hover:text-primary transition-colors">Building Resilient Charity Boards: A Trustee's Guide</h4>
+                </a>
+              </div>
+              <a href="#insights-section" class="mt-5 inline-flex items-center gap-2 text-primary font-semibold text-[11px] uppercase tracking-widest border-b border-primary pb-0.5 block">View all insights ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item relative">
+          <button class="flex items-center gap-1 px-4 py-2 text-foreground font-semibold text-[12px] uppercase tracking-[0.18em] hover:text-primary transition-colors">
+            The Firm
+            <svg width="12" height="12" viewBox="0 0 12 12" class="mt-0.5"><path d="M3 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega-menu" style="width:420px; left:auto; right:0;">
+            <div class="p-8">
+              <div class="grid grid-cols-2 gap-6">
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">About</p>
+                  <ul class="space-y-3">
+                    <li><a href="#about" class="text-foreground text-sm hover:text-primary transition-colors">About the firm</a></li>
+                    <li><a href="#impact" class="text-foreground text-sm hover:text-primary transition-colors">By the numbers</a></li>
+                    <li><a href="#awards" class="text-foreground text-sm hover:text-primary transition-colors">Awards &amp; recognition</a></li>
+                    <li><a href="#careers" class="text-foreground text-sm hover:text-primary transition-colors">Careers</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">Resources</p>
+                  <ul class="space-y-3">
+                    <li><a href="#insights-section" class="text-foreground text-sm hover:text-primary transition-colors">Knowledge hub</a></li>
+                    <li><a href="#events" class="text-foreground text-sm hover:text-primary transition-colors">Events &amp; training</a></li>
+                    <li><a href="#case-studies" class="text-foreground text-sm hover:text-primary transition-colors">Case studies</a></li>
+                    <li><a href="#faq" class="text-foreground text-sm hover:text-primary transition-colors">FAQ</a></li>
+                    <li><a href="#contact" class="text-foreground text-sm hover:text-primary transition-colors">Contact</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#contact" class="px-5 py-2.5 bg-primary text-white text-[11px] font-semibold uppercase tracking-[0.18em] hover:opacity-90 transition-opacity">
+          Begin a conversation
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="mobile-btn" class="lg:hidden flex items-center justify-center w-10 h-10 text-foreground" aria-label="Open mobile menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect y="4" width="22" height="2" rx="1" fill="currentColor"/>
+          <rect y="10" width="15" height="2" rx="1" fill="currentColor"/>
+          <rect y="16" width="19" height="2" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- LEFT DRAWER (Desktop Hamburger) -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="drawer-overlay"></div>
+<div id="left-drawer">
+  <div class="flex items-center justify-between p-5 border-b border-border">
+    <div class="flex items-center gap-3">
+      <svg viewBox="0 0 40 40" fill="none" class="w-7 h-7">
+        <path d="M20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C24.5 36 28.5 34.1 31.4 31.1C29.1 31.6 26.6 31.2 24.4 29.8C18.9 26.4 17.1 19.1 20.5 13.6C22.2 10.8 24.9 9 27.9 8.3C25.5 5.7 22.9 4 20 4Z" fill="hsl(var(--primary))"/>
+        <path d="M31.4 31.1C33.5 28.8 35 25.6 35 22C35 15.4 30.3 9.9 24 8.4C24 8.4 25 9.8 25 11C25 14.5 22.5 18 18.5 18C17.5 18 16.5 17.8 15.6 17.4C15.2 19.5 15.5 21.8 16.7 23.8C20.1 29.3 27.5 31.1 33 27.7C32.5 28.9 31.4 31.1 31.4 31.1Z" fill="hsl(var(--accent))"/>
+      </svg>
+      <span class="font-display font-bold text-foreground text-sm">Crescent Covenant</span>
+    </div>
+    <button id="drawer-close" class="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-foreground" aria-label="Close drawer">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="p-5">
+    <!-- Drawer sections -->
+    <div class="mb-1">
+      <button onclick="toggleDrawerSub('sub-what')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-sm border-b border-border hover:text-primary transition-colors">
+        What We Do
+        <svg width="14" height="14" viewBox="0 0 14 14" class="transition-transform" id="sub-what-icon"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="sub-what" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Charity Governance Reviews</a>
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Strategic Planning &amp; Transformation</a>
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Funding Strategy</a>
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Impact Measurement</a>
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Safeguarding Policy</a>
+        <a href="#services" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">GDPR &amp; Data Protection</a>
+        <a href="#digital" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Digital Capabilities</a>
+      </div>
+    </div>
+
+    <div class="mb-1">
+      <button onclick="toggleDrawerSub('sub-sectors')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-sm border-b border-border hover:text-primary transition-colors">
+        Sectors
+        <svg width="14" height="14" viewBox="0 0 14 14" id="sub-sectors-icon"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="sub-sectors" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Health &amp; Wellbeing</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Education &amp; Youth</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Arts &amp; Heritage</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Environment &amp; Conservation</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Housing &amp; Homelessness</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">International Development</a>
+        <a href="#spotlight" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Faith &amp; Community</a>
+      </div>
+    </div>
+
+    <div class="mb-1">
+      <button onclick="toggleDrawerSub('sub-insights')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-sm border-b border-border hover:text-primary transition-colors">
+        Insights
+        <svg width="14" height="14" viewBox="0 0 14 14" id="sub-insights-icon"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="sub-insights" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#insights-section" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Knowledge Hub</a>
+        <a href="#insights-section" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Case Studies</a>
+        <a href="#events" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Events &amp; Training</a>
+      </div>
+    </div>
+
+    <div class="mb-1">
+      <button onclick="toggleDrawerSub('sub-firm')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-sm border-b border-border hover:text-primary transition-colors">
+        The Firm
+        <svg width="14" height="14" viewBox="0 0 14 14" id="sub-firm-icon"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="sub-firm" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#about" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">About the firm</a>
+        <a href="#impact" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">By the numbers</a>
+        <a href="#awards" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Awards &amp; recognition</a>
+        <a href="#careers" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">Careers</a>
+        <a href="#faq" onclick="closeDrawer()" class="block py-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">FAQ</a>
+      </div>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <a href="#contact" onclick="closeDrawer()" class="block w-full text-center bg-primary text-white py-3.5 font-semibold text-[11px] uppercase tracking-[0.2em] hover:opacity-90 transition-opacity">
+        Begin a conversation
+      </a>
+      <div class="text-center pt-2 border-t border-border">
+        <p class="text-muted-foreground text-xs mt-3">+44 (0)20 7946 0958</p>
+        <p class="text-muted-foreground text-xs">hello@crescentcovenant.co.uk</p>
+        <p class="text-muted-foreground text-[10px] mt-2 uppercase tracking-widest">London, United Kingdom</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- MOBILE MENU -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="mobile-menu">
+  <div class="flex items-center justify-between p-5 border-b border-border">
+    <span class="font-display font-bold text-foreground text-base">Menu</span>
+    <button id="mobile-close" class="w-9 h-9 flex items-center justify-center text-muted-foreground" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="p-5 space-y-1">
+    <div>
+      <button onclick="toggleMobileSub('mob-what')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-base border-b border-border">
+        What We Do
+        <svg width="16" height="16" viewBox="0 0 16 16" id="mob-what-icon"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="mob-what" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#services" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Charity Governance Reviews</a>
+        <a href="#services" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Strategic Planning</a>
+        <a href="#services" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Funding Strategy</a>
+        <a href="#services" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Impact Measurement</a>
+        <a href="#digital" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Digital Capabilities</a>
+      </div>
+    </div>
+    <div>
+      <button onclick="toggleMobileSub('mob-sectors')" class="w-full flex items-center justify-between py-3 text-foreground font-semibold text-base border-b border-border">
+        Sectors
+        <svg width="16" height="16" viewBox="0 0 16 16" id="mob-sectors-icon"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div id="mob-sectors" class="drawer-sub pl-4 space-y-2 py-2">
+        <a href="#spotlight" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Health &amp; Wellbeing</a>
+        <a href="#spotlight" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Education &amp; Youth</a>
+        <a href="#spotlight" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Arts &amp; Heritage</a>
+        <a href="#spotlight" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">Environment</a>
+        <a href="#spotlight" onclick="closeMobile()" class="block py-2 text-muted-foreground hover:text-primary">International Development</a>
+      </div>
+    </div>
+    <a href="#insights-section" onclick="closeMobile()" class="block py-3 text-foreground font-semibold text-base border-b border-border">Insights</a>
+    <a href="#about" onclick="closeMobile()" class="block py-3 text-foreground font-semibold text-base border-b border-border">About</a>
+    <a href="#events" onclick="closeMobile()" class="block py-3 text-foreground font-semibold text-base border-b border-border">Events</a>
+    <a href="#faq" onclick="closeMobile()" class="block py-3 text-foreground font-semibold text-base border-b border-border">FAQ</a>
+    <a href="#contact" onclick="closeMobile()" class="block py-3 text-foreground font-semibold text-base border-b border-border">Contact</a>
+    <div class="pt-4">
+      <a href="#contact" onclick="closeMobile()" class="block w-full text-center bg-primary text-white py-4 font-semibold text-sm uppercase tracking-widest hover:opacity-90">Begin a conversation</a>
+    </div>
+    <div class="pt-4 text-center">
+      <p class="text-muted-foreground text-sm">+44 (0)20 7946 0958</p>
+      <p class="text-muted-foreground text-sm">hello@crescentcovenant.co.uk</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- HERO SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-end pb-20 overflow-hidden">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80" alt="" class="w-full h-full object-cover" loading="eager"/>
+    <div class="absolute inset-0 bg-gradient-to-b from-foreground/75 via-foreground/60 to-foreground/80"></div>
+  </div>
+
+  <!-- Ticker bar -->
+  <div class="absolute top-0 left-0 right-0 z-10 border-b border-white/10 overflow-hidden" style="margin-top:64px; padding-top:0;">
+    <div class="bg-primary/90 backdrop-blur-sm py-2 px-6">
+      <div class="flex items-center gap-8 text-white text-[10px] uppercase tracking-[0.3em] font-semibold overflow-x-auto whitespace-nowrap">
+        <span class="text-accent">›</span>
+        <span>Strategy · Governance · Fundraising · Impact · Operations · Risk · Digital</span>
+        <span class="text-accent">·</span>
+        <span>24 Awards · 20 Certifications · 500+ Charities Supported</span>
+        <span class="text-accent">·</span>
+        <span>UK Charity Consultancy of the Year 2026</span>
+        <span class="text-accent">›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-12 gap-12 items-end pt-20">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 mb-6 fade-up" style="animation-delay:0.1s">
+          <span class="w-10 h-px bg-accent"></span>
+          <span class="text-white/70 font-semibold text-[10px] uppercase tracking-[0.4em]">UK Charity Consultancy · Since 2010</span>
+        </div>
+        <h1 class="font-display text-white text-5xl md:text-6xl lg:text-7xl leading-[1.0] tracking-tight mb-8 fade-up" style="animation-delay:0.2s">
+          Independent advice<br/>
+          for UK charities that<br/>
+          <span class="italic" style="color: hsl(var(--accent))">take their mission seriously.</span>
+        </h1>
+        <p class="text-white/75 text-lg md:text-xl leading-relaxed max-w-2xl mb-10 fade-up" style="animation-delay:0.3s">
+          Crescent Covenant CIC works with trustees and senior teams on strategy, governance, funding model and the practicalities of delivery. Our work is structured, evidence-led and intentionally understated.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-up" style="animation-delay:0.4s">
+          <a href="#contact" class="group inline-flex items-center gap-3 bg-white text-foreground px-8 py-4 font-semibold text-sm hover:bg-accent hover:text-white transition-all animate-pulse-glow">
+            Begin a conversation
+            <svg width="16" height="16" viewBox="0 0 16 16" class="group-hover:translate-x-1 transition-transform"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-3 border-2 border-white/40 text-white px-8 py-4 font-semibold text-sm hover:border-white/80 hover:bg-white/10 transition-all">
+            About the firm
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-4 space-y-4 fade-up" style="animation-delay:0.5s">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-5">
+          <span class="text-accent font-semibold text-[10px] uppercase tracking-[0.3em] block mb-1">Established practice</span>
+          <p class="text-4xl font-display font-bold text-white leading-none">24</p>
+          <p class="text-white/70 text-xs mt-1">Industry awards since 2019</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-5">
+          <span class="text-accent font-semibold text-[10px] uppercase tracking-[0.3em] block mb-1">Track record</span>
+          <p class="text-4xl font-display font-bold text-white leading-none">500<span class="text-2xl">+</span></p>
+          <p class="text-white/70 text-xs mt-1">UK charities successfully supported</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-5">
+          <span class="text-accent font-semibold text-[10px] uppercase tracking-[0.3em] block mb-1">Client satisfaction</span>
+          <p class="text-4xl font-display font-bold text-white leading-none">98<span class="text-2xl">%</span></p>
+          <p class="text-white/70 text-xs mt-1">Engagements delivering ahead of KPIs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EVIDENCE BAR -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="bg-background border-b border-border">
+  <div class="container mx-auto px-6 py-16 md:py-20">
+    <div class="grid lg:grid-cols-12 gap-10 items-end border-b border-foreground pb-6 mb-10">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-px bg-primary flex-shrink-0"></span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.4em]">Sector evidence base</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl leading-[1.1]">The numbers that frame our work</h2>
+        <p class="text-muted-foreground text-base leading-relaxed mt-4 max-w-2xl">Four figures we return to in almost every engagement — drawn from the regulator, the sector body and the finance community, not from our own marketing.</p>
+      </div>
+      <div class="lg:col-span-4 flex lg:justify-end">
+        <a href="#impact" class="group inline-flex items-center gap-2 text-foreground text-[11px] uppercase tracking-[0.22em] font-semibold border-b-2 border-primary pb-1.5 hover:text-primary transition-colors">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10h8V2M10 10L2 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          Read the methodology
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-px bg-border border border-border">
+      <div class="bg-background p-6 md:p-7 flex flex-col fade-up">
+        <div class="flex items-baseline gap-1 mb-1">
+          <span class="font-display text-foreground text-4xl md:text-5xl leading-none tracking-tight">169,000</span>
+          <span class="font-display text-primary text-2xl md:text-3xl leading-none">+</span>
+        </div>
+        <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.18em] mt-3 block">Registered charities in England &amp; Wales</span>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-3 flex-1">The advisory population we work within — from village halls to national institutions.</p>
+        <span class="text-muted-foreground/80 text-[10px] uppercase tracking-[0.18em] mt-5 pt-3 border-t border-border">Source · Charity Commission · Sector overview, 2024</span>
+      </div>
+      <div class="bg-background p-6 md:p-7 flex flex-col fade-up">
+        <div class="flex items-baseline gap-1 mb-1">
+          <span class="font-display text-foreground text-4xl md:text-5xl leading-none tracking-tight">£88.7</span>
+          <span class="font-display text-primary text-2xl md:text-3xl leading-none">bn</span>
+        </div>
+        <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.18em] mt-3 block">Annual sector income</span>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-3 flex-1">Combined gross income across the registered charity base, excluding grant-makers.</p>
+        <span class="text-muted-foreground/80 text-[10px] uppercase tracking-[0.18em] mt-5 pt-3 border-t border-border">Source · NCVO UK Civil Society Almanac, 2024</span>
+      </div>
+      <div class="bg-background p-6 md:p-7 flex flex-col fade-up">
+        <div class="flex items-baseline gap-1 mb-1">
+          <span class="font-display text-foreground text-4xl md:text-5xl leading-none tracking-tight">73%</span>
+        </div>
+        <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.18em] mt-3 block">Trustees citing strategy as their top concern</span>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-3 flex-1">Reported pressure on long-range planning and operating model resilience.</p>
+        <span class="text-muted-foreground/80 text-[10px] uppercase tracking-[0.18em] mt-5 pt-3 border-t border-border">Source · Charity Governance Code · Trustee survey, 2023</span>
+      </div>
+      <div class="bg-background p-6 md:p-7 flex flex-col fade-up">
+        <div class="flex items-baseline gap-1 mb-1">
+          <span class="font-display text-foreground text-4xl md:text-5xl leading-none tracking-tight">1 in 4</span>
+        </div>
+        <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.18em] mt-3 block">Charities holding &lt; 3 months reserves</span>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-3 flex-1">Operating model and funding-mix exposure — the most common risk we are asked to review.</p>
+        <span class="text-muted-foreground/80 text-[10px] uppercase tracking-[0.18em] mt-5 pt-3 border-t border-border">Source · Charity Finance Group · Resilience report, 2024</span>
+      </div>
+    </div>
+
+    <p class="text-muted-foreground/70 text-[11px] italic mt-6 max-w-full">Figures cited are the most recent published values at time of writing. The methodology note explains how we reconcile competing sector definitions.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EDITORIAL BRIEF — Current Focus -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="bg-background border-t border-border py-20 md:py-24">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-6 items-end mb-12">
+      <div class="col-span-12 md:col-span-7">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Current focus · Spring 2026</span>
+        </div>
+        <h2 class="font-display text-foreground text-2xl md:text-3xl lg:text-4xl leading-[1.15] tracking-tight">Three areas where we are most often<br class="hidden md:block"/> asked to provide an independent view.</h2>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p class="text-muted-foreground text-sm md:text-base leading-relaxed">A short note on the questions we are seeing most frequently from chairs, chief executives and finance directors across the UK charity sector.</p>
+      </div>
+    </div>
+
+    <ol class="grid grid-cols-12 gap-x-6 gap-y-10 border-t border-border pt-10">
+      <li class="col-span-12 md:col-span-4 fade-up">
+        <div class="flex items-baseline justify-between mb-5">
+          <span class="font-display text-5xl text-muted-foreground/25 font-light leading-none">01</span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">Practice</span>
+        </div>
+        <h3 class="font-display text-foreground text-xl md:text-2xl leading-snug mb-4">Governance under closer regulator scrutiny</h3>
+        <p class="text-muted-foreground text-sm leading-relaxed mb-5">Trustees are being asked to demonstrate active oversight in a way that did not need to be made explicit a decade ago. We support boards through structured, proportionate review.</p>
+        <a href="#services" class="group inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">
+          Read the practice
+          <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li class="col-span-12 md:col-span-4 md:border-l md:border-border md:pl-6 fade-up" style="animation-delay:0.1s">
+        <div class="flex items-baseline justify-between mb-5">
+          <span class="font-display text-5xl text-muted-foreground/25 font-light leading-none">02</span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">Practice</span>
+        </div>
+        <h3 class="font-display text-foreground text-xl md:text-2xl leading-snug mb-4">Funding strategies built around evidence, not aspiration</h3>
+        <p class="text-muted-foreground text-sm leading-relaxed mb-5">Income mix work that is honest about lead time, restricted use and unit cost — sized to the organisation rather than to a target borrowed from elsewhere.</p>
+        <a href="#services" class="group inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">
+          Read the practice
+          <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li class="col-span-12 md:col-span-4 md:border-l md:border-border md:pl-6 fade-up" style="animation-delay:0.2s">
+        <div class="flex items-baseline justify-between mb-5">
+          <span class="font-display text-5xl text-muted-foreground/25 font-light leading-none">03</span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">Practice</span>
+        </div>
+        <h3 class="font-display text-foreground text-xl md:text-2xl leading-snug mb-4">Operating models reviewed without wholesale change</h3>
+        <p class="text-muted-foreground text-sm leading-relaxed mb-5">Most charities do not need restructure; they need clearer accountability, calmer reporting, and a model that reflects how the organisation actually runs today.</p>
+        <a href="#services" class="group inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">
+          Read the practice
+          <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EXECUTIVE BRIEF — The Firm in Four Points -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="executive-brief" class="relative py-24 bg-background overflow-hidden border-y border-border">
+  <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80" alt="" aria-hidden="true" class="absolute right-0 top-0 hidden h-full w-5/12 object-cover opacity-10 lg:block"/>
+  <div class="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/75"></div>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-12 gap-10 items-start">
+      <div class="col-span-12 lg:col-span-4">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.24em]">Executive brief</span>
+        </div>
+        <h2 class="font-display text-foreground text-4xl md:text-5xl leading-[1.05]">The firm in four points.</h2>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-6 max-w-sm">For chairs and chief executives reviewing whether a conversation with us is worth having. The brief is deliberately short.</p>
+      </div>
+      <dl class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border">
+        <div class="bg-background p-6 sm:p-7 fade-up">
+          <dt class="text-primary font-semibold text-[10px] uppercase tracking-[0.24em] mb-3">Position</dt>
+          <dd class="text-foreground/85 text-sm leading-relaxed">An independent UK charity consultancy. We work with registered charities, foundations and non-profit organisations across the United Kingdom — typically with annual income between £1m and £80m, though we take on smaller engagements where the question is right.</dd>
+        </div>
+        <div class="bg-background p-6 sm:p-7 fade-up" style="animation-delay:0.05s">
+          <dt class="text-primary font-semibold text-[10px] uppercase tracking-[0.24em] mb-3">What we do</dt>
+          <dd class="text-foreground/85 text-sm leading-relaxed">Strategy, governance, funding, operations, finance, risk, impact and digital — sized to the organisation. Each engagement is delivered against a written scope, by the senior team named in the proposal.</dd>
+        </div>
+        <div class="bg-background p-6 sm:p-7 fade-up" style="animation-delay:0.1s">
+          <dt class="text-primary font-semibold text-[10px] uppercase tracking-[0.24em] mb-3">How we work</dt>
+          <dd class="text-foreground/85 text-sm leading-relaxed">Plain English; documents written so a board can argue with them rather than receive them passively. We do not take commissions or revenue-share from any third-party vendor; specialist input is named in advance.</dd>
+        </div>
+        <div class="bg-background p-6 sm:p-7 fade-up" style="animation-delay:0.15s">
+          <dt class="text-primary font-semibold text-[10px] uppercase tracking-[0.24em] mb-3">What you receive</dt>
+          <dd class="text-foreground/85 text-sm leading-relaxed">A board-ready document — typically twelve to twenty pages — with the reasoning that produced it set out openly. A one-page summary suitable for funder or AGM use. A close-out memo so any successor is not starting from zero.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ABOUT SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="about" class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="col-span-12 md:col-span-5 fade-up">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">About the firm</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-8">
+          A small advisory firm,<br/>
+          <span class="italic text-primary">working quietly with UK charities.</span>
+        </h2>
+        <div class="img-zoom">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1600&q=80" alt="Crescent Covenant — meeting" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </div>
+        <div class="mt-4 inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1">
+          Read about the firm
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <p class="text-muted-foreground text-[11px] uppercase tracking-[0.2em] mt-3">London · United Kingdom</p>
+      </div>
+
+      <div class="col-span-12 md:col-span-7 fade-up" style="animation-delay:0.1s">
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed mb-10">Crescent Covenant CIC is a UK charity consultancy. We work with trustees and senior teams on the questions that matter most to a charity's long-term position — strategy, governance, funding model and the practicalities of delivery. Our work is structured, evidence-led and intentionally understated.</p>
+
+        <div class="space-y-8 border-t border-border pt-8">
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-3">
+              <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">What we are</span>
+            </div>
+            <p class="col-span-12 md:col-span-9 text-muted-foreground text-sm md:text-base leading-relaxed">An independent charity consultancy working with UK trustees, executive teams and foundations on questions of strategy, governance, funding and operating model.</p>
+          </div>
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-3">
+              <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">What we are not</span>
+            </div>
+            <p class="col-span-12 md:col-span-9 text-muted-foreground text-sm md:text-base leading-relaxed">An agency, a fundraising contractor, or a marketing firm. We do not bid for work that sits outside considered, structured advisory engagements.</p>
+          </div>
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-3">
+              <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">How we engage</span>
+            </div>
+            <p class="col-span-12 md:col-span-9 text-muted-foreground text-sm md:text-base leading-relaxed">Most engagements begin with a short, scoped piece of work — typically a governance review, a funding diagnostic or a strategy refresh — before any longer commitment is discussed.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-border pt-8">
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em] block mb-5">Working principles</span>
+          <ul class="space-y-3">
+            <li class="flex gap-3 text-muted-foreground text-sm md:text-base leading-relaxed"><span class="mt-2.5 w-3 h-px bg-primary flex-shrink-0"></span><span>Independent advice; no commissions or revenue-share with vendors.</span></li>
+            <li class="flex gap-3 text-muted-foreground text-sm md:text-base leading-relaxed"><span class="mt-2.5 w-3 h-px bg-primary flex-shrink-0"></span><span>Confidentiality and discretion as a default expectation.</span></li>
+            <li class="flex gap-3 text-muted-foreground text-sm md:text-base leading-relaxed"><span class="mt-2.5 w-3 h-px bg-primary flex-shrink-0"></span><span>Senior involvement on every engagement, not just the pitch.</span></li>
+            <li class="flex gap-3 text-muted-foreground text-sm md:text-base leading-relaxed"><span class="mt-2.5 w-3 h-px bg-primary flex-shrink-0"></span><span>Plain English in deliverables — no consultancy jargon.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- FEATURED INSIGHTS RAIL -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="insights" class="bg-background py-20 border-b border-border">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-foreground pb-5 mb-12">
+      <div>
+        <span class="text-foreground text-[10px] font-bold uppercase tracking-[0.4em] block mb-2">Featured Insights</span>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl leading-tight">Our latest thinking</h2>
+      </div>
+      <a href="#insights-section" class="group inline-flex items-center gap-2 text-foreground text-[11px] uppercase tracking-[0.3em] font-semibold hover:text-primary transition-colors">
+        See all insights
+        <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <article class="lg:col-span-7 fade-up">
+        <a href="#insights-section" class="group block">
+          <div class="aspect-[16/10] overflow-hidden mb-6 img-zoom">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Governance Review" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/>
+          </div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="bg-primary text-white text-[10px] uppercase tracking-[0.3em] font-bold px-2.5 py-1">Article</span>
+            <span class="text-muted-foreground text-[10px] uppercase tracking-[0.3em]">Governance · Spring 2026</span>
+          </div>
+          <h3 class="font-display text-foreground text-3xl md:text-4xl leading-[1.05] group-hover:text-primary transition-colors">What the 2026 Charity Commission Review Means for Trustees</h3>
+          <p class="text-muted-foreground text-base leading-relaxed mt-4 max-w-2xl">A structured reading of the consultation document, the regulatory signals it carries, and what a well-governed board should do in the next six months.</p>
+          <div class="flex items-center gap-3 mt-6 text-[11px] uppercase tracking-[0.25em]">
+            <span class="text-muted-foreground">12 min read</span>
+            <span class="w-4 h-px bg-border"></span>
+            <span class="text-foreground font-semibold border-b border-primary pb-0.5">Read article</span>
+          </div>
+        </a>
+      </article>
+
+      <div class="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
+        <ol class="divide-y divide-border">
+          <li class="py-6 first:pt-0 fade-up">
+            <a href="#insights-section" class="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 items-start">
+              <span class="font-display text-primary text-4xl leading-none tabular-nums">01</span>
+              <div>
+                <span class="text-muted-foreground text-[10px] uppercase tracking-[0.3em] block mb-2">Regulation · Sector Context</span>
+                <h4 class="font-display text-foreground text-xl leading-snug group-hover:text-primary transition-colors">The regulatory environment for UK charities has changed</h4>
+                <p class="text-muted-foreground text-sm leading-relaxed mt-2 line-clamp-2">A plain-English reading of the Charity Commission's latest direction of travel.</p>
+              </div>
+            </a>
+          </li>
+          <li class="py-6 fade-up" style="animation-delay:0.1s">
+            <a href="#insights-section" class="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 items-start">
+              <span class="font-display text-primary text-4xl leading-none tabular-nums">02</span>
+              <div>
+                <span class="text-muted-foreground text-[10px] uppercase tracking-[0.3em] block mb-2">Funding · Sector Context</span>
+                <h4 class="font-display text-foreground text-xl leading-snug group-hover:text-primary transition-colors">The funding environment for UK charities in 2026</h4>
+                <p class="text-muted-foreground text-sm leading-relaxed mt-2 line-clamp-2">Grant-making patterns, statutory commissioning shifts and the new realities of income diversification.</p>
+              </div>
+            </a>
+          </li>
+          <li class="py-6 last:pb-0 fade-up" style="animation-delay:0.2s">
+            <a href="#insights-section" class="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 items-start">
+              <span class="font-display text-primary text-4xl leading-none tabular-nums">03</span>
+              <div>
+                <span class="text-muted-foreground text-[10px] uppercase tracking-[0.3em] block mb-2">Strategy · Practice Note</span>
+                <h4 class="font-display text-foreground text-xl leading-snug group-hover:text-primary transition-colors">Strategy in the UK charity sector — how we approach it</h4>
+                <p class="text-muted-foreground text-sm leading-relaxed mt-2 line-clamp-2">The methodological choices behind our approach to charity strategy work, written openly.</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- BY THE NUMBERS SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="impact" class="bg-background border-b border-border">
+  <div class="container mx-auto px-6 py-20 md:py-24">
+    <div class="grid grid-cols-12 gap-8 items-end border-b border-foreground pb-6 mb-12">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.4em]">By the numbers · Sector evidence</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl leading-[1.05] tracking-tight">Six figures we return to in almost every engagement.</h2>
+        <p class="text-muted-foreground text-base leading-relaxed mt-5 max-w-2xl">Each datum is independently sourced. Open the footnote panel under any figure to read the methodology and supporting context — the same notes we share with boards.</p>
+      </div>
+      <div class="col-span-12 lg:col-span-4 flex lg:justify-end">
+        <a href="#" class="group inline-flex items-center gap-2 text-foreground text-[11px] uppercase tracking-[0.3em] font-semibold border-b-2 border-primary pb-1.5 hover:text-primary transition-colors">
+          Read the methodology
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border" id="counter-grid">
+      <!-- Counter items injected by JS -->
+    </div>
+
+    <p class="text-muted-foreground/70 text-[11px] italic mt-6 max-w-3xl">Figures cited are the most recent published values at the time of writing.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EDITORIAL PRACTICE SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center gap-4 border-t border-border pt-6 mb-12">
+      <span class="w-8 h-px bg-primary"></span>
+      <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">What we know about charity transformation</span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
+      <div class="lg:col-span-7 fade-up">
+        <h2 class="font-display font-bold text-foreground leading-[1.05] tracking-tight text-4xl md:text-5xl lg:text-6xl mb-8">
+          Fifteen years of evidence,<br/>
+          <span class="italic text-primary">one consistent finding.</span>
+        </h2>
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed mb-5">The charities that thrive over the long term are not those with the largest budgets, the most famous patrons or the slickest marketing. They are the ones whose trustees ask harder questions, whose finance directors refuse to confuse activity with impact, and whose chief executives treat governance as the work — not an interruption to it.</p>
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed">This is the conviction behind every Crescent Covenant engagement. Our role is not to generate slides; it is to leave your charity demonstrably stronger than we found it.</p>
+      </div>
+      <div class="lg:col-span-5 fade-up" style="animation-delay:0.1s">
+        <div class="relative aspect-[3/4] overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" alt="Charity board meeting" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <p class="text-muted-foreground text-xs uppercase tracking-[0.2em] mt-4">A trustee briefing in our London practice — March 2026</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-border">
+      <div class="py-10 lg:py-14 px-4 lg:px-8 lg:border-r border-border fade-up">
+        <p class="font-display font-bold text-foreground text-5xl lg:text-6xl leading-none mb-5">1 in 7</p>
+        <p class="text-muted-foreground text-sm leading-relaxed max-w-[16rem]">British charities consulted Crescent Covenant in the past five years</p>
+      </div>
+      <div class="py-10 lg:py-14 px-4 lg:px-8 lg:border-r border-border fade-up" style="animation-delay:0.1s">
+        <p class="font-display font-bold text-foreground text-5xl lg:text-6xl leading-none mb-5">£120M</p>
+        <p class="text-muted-foreground text-sm leading-relaxed max-w-[16rem]">Restricted and unrestricted income secured for our partner organisations</p>
+      </div>
+      <div class="py-10 lg:py-14 px-4 lg:px-8 lg:border-r border-border fade-up" style="animation-delay:0.2s">
+        <p class="font-display font-bold text-foreground text-5xl lg:text-6xl leading-none mb-5">98%</p>
+        <p class="text-muted-foreground text-sm leading-relaxed max-w-[16rem]">Of engagements deliver outcomes ahead of board-approved KPIs</p>
+      </div>
+      <div class="py-10 lg:py-14 px-4 lg:px-8 fade-up" style="animation-delay:0.3s">
+        <p class="font-display font-bold text-foreground text-5xl lg:text-6xl leading-none mb-5">15%</p>
+        <p class="text-muted-foreground text-sm leading-relaxed max-w-[16rem]">Of consultant capacity reserved for grassroots pro-bono work</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EDITORIAL SPOTLIGHT — Six Sectors -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="spotlight" class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-12 gap-10 items-end border-t border-border pt-6 mb-14">
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Spotlight · Sector Practice</span>
+        </div>
+        <h2 class="font-display font-bold text-foreground leading-[1.05] tracking-tight text-4xl md:text-5xl lg:text-6xl">
+          Six sectors,<br/><span class="italic text-primary">six perspectives.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Each Crescent Covenant practice is led by a senior consultant with at least a decade in the field. Below, our practice leads share the single most important shift their sector is navigating right now.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+      <article class="group cursor-pointer fade-up">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Health" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Health &amp; Wellbeing</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;The NHS-charity partnership model is being rewritten.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Dr. Helena Marsh, Health Practice Lead</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+      <article class="group cursor-pointer fade-up" style="animation-delay:0.1s">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Education" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Education</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;Multi-academy trusts now act, govern and procure like charities.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Mark Fenwick, Education Practice Lead</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+      <article class="group cursor-pointer fade-up" style="animation-delay:0.2s">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1548063831-7f7ae6954b22?auto=format&fit=crop&w=800&q=80" alt="Arts & Heritage" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Arts &amp; Heritage</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;Heritage funding has fragmented. Strategy must follow.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Priya Shankar, Arts &amp; Heritage Lead</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+      <article class="group cursor-pointer fade-up">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Housing" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Housing &amp; Homelessness</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;Housing-first works. The funding model has not caught up.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Connor Reid, Housing Practice Lead</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+      <article class="group cursor-pointer fade-up" style="animation-delay:0.1s">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1591451713927-d3cade5ba0de?auto=format&fit=crop&w=800&q=80" alt="International" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">International Development</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;FCDO compliance is the new strategic constraint for British NGOs.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Dr. Adaeze Okonkwo, International Lead</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+      <article class="group cursor-pointer fade-up" style="animation-delay:0.2s">
+        <div class="relative aspect-[4/5] overflow-hidden mb-6 img-zoom">
+          <img src="https://images.unsplash.com/photo-1561583493-bfb4c5f8c31a?auto=format&fit=crop&w=800&q=80" alt="Faith" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Faith &amp; Community</span>
+        <h3 class="font-display text-foreground text-2xl leading-snug mb-5 group-hover:text-primary transition-colors">&ldquo;Faith-based charities serve more Britons than the state realises.&rdquo;</h3>
+        <div class="flex items-center justify-between border-t border-border pt-4">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.15em]">Imam Yusuf Patel, Faith Sector Advisor</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EDITORIAL FEATURE — Featured Editorial -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center gap-4 border-t border-border pt-6 mb-12">
+      <span class="w-8 h-px bg-primary"></span>
+      <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Featured Editorial</span>
+    </div>
+
+    <article class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-24 group cursor-pointer fade-up">
+      <div class="lg:col-span-7 relative aspect-[4/3] overflow-hidden img-zoom">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+      </div>
+      <div class="lg:col-span-5 lg:pt-8">
+        <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.3em] block mb-5">The Quarterly · Spring 2026</span>
+        <h2 class="font-display font-bold text-foreground leading-[1.05] tracking-tight text-3xl md:text-4xl lg:text-5xl mb-6 group-hover:text-primary transition-colors">How British charities are quietly out-performing the corporate sector on impact</h2>
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">Over fifteen years working alongside more than five hundred UK non-profits, we have observed a structural shift. The most effective charities now operate with a discipline once reserved for blue-chip firms — but with one crucial difference: every pound is accountable to a beneficiary, not a shareholder.</p>
+        <div class="flex items-center justify-between border-t border-border pt-5">
+          <span class="text-muted-foreground text-xs uppercase tracking-[0.2em]">By the Crescent Covenant Editorial Board · 18 minute read</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" class="text-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M4 16L16 4M16 4H7M16 4V13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </article>
+
+    <div class="border-t border-border pt-12">
+      <div class="flex items-baseline justify-between mb-10">
+        <h3 class="font-display text-2xl md:text-3xl text-foreground">More from the Quarterly</h3>
+        <a href="#insights-section" class="text-foreground font-semibold text-xs uppercase tracking-widest border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">All articles</a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10">
+        <article class="group cursor-pointer fade-up">
+          <div class="relative aspect-[4/3] overflow-hidden mb-5 img-zoom">
+            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Adult Social Care</span>
+          <h4 class="font-display font-bold text-foreground text-xl md:text-2xl leading-tight mb-3 group-hover:text-primary transition-colors">Ageing well: the £4.1bn opportunity hiding in plain sight</h4>
+          <p class="text-muted-foreground text-sm leading-relaxed">A new commissioning model is reshaping how local authorities procure adult social care.</p>
+        </article>
+        <article class="group cursor-pointer fade-up" style="animation-delay:0.1s">
+          <div class="relative aspect-[4/3] overflow-hidden mb-5 img-zoom">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Youth &amp; Education</span>
+          <h4 class="font-display font-bold text-foreground text-xl md:text-2xl leading-tight mb-3 group-hover:text-primary transition-colors">Why mentoring programmes outperform every other youth intervention</h4>
+          <p class="text-muted-foreground text-sm leading-relaxed">A meta-analysis of 47 UK youth programmes reveals a single intervention with consistently superior outcomes.</p>
+        </article>
+        <article class="group cursor-pointer fade-up" style="animation-delay:0.2s">
+          <div class="relative aspect-[4/3] overflow-hidden mb-5 img-zoom">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.25em] block mb-3">Climate &amp; Environment</span>
+          <h4 class="font-display font-bold text-foreground text-xl md:text-2xl leading-tight mb-3 group-hover:text-primary transition-colors">The UK environmental sector is fragmenting. That is mostly a good thing.</h4>
+          <p class="text-muted-foreground text-sm leading-relaxed">Hyper-local conservation charities now outnumber national bodies seven to one.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- FEATURED PERSPECTIVE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="py-24 md:py-32 border-t border-border" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="col-span-12 lg:col-span-6 fade-up">
+        <div class="aspect-[4/3] overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Featured perspective" loading="lazy" class="w-full h-full object-cover"/>
+        </div>
+        <div class="flex items-center justify-between mt-3">
+          <span class="text-muted-foreground text-[11px] uppercase tracking-[0.2em]">Perspective · Spring 2026</span>
+          <span class="w-12 h-px bg-primary"></span>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-6 fade-up" style="animation-delay:0.1s">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Featured perspective</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-8">
+          On the quiet professionalisation<br/>
+          <span class="italic text-primary">of the UK charity board.</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+          <p>Trustees are giving more time, asking sharper questions, and operating in an environment where the regulator&rsquo;s expectations have noticeably tightened. The competence threshold for serving on a charity board has risen, even where the language around it has not.</p>
+          <p>Most boards are responding well — but quietly. The work is unglamorous: better induction, calmer reporting, more honest risk registers, and a clearer separation between governance and management. Done carefully, it strengthens the organisation without disturbing it.</p>
+        </div>
+        <div class="mt-10 border-t border-border pt-6 flex items-center justify-between">
+          <div>
+            <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em] block mb-1">Crescent Covenant · Governance practice</span>
+            <span class="text-muted-foreground text-[11px] uppercase tracking-[0.2em]">An editorial note · 4 minute read</span>
+          </div>
+          <a href="#services" class="group inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">
+            Read in full
+            <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SERVICES / DEEP SERVICES -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="services" class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-6 items-end mb-16">
+      <div class="col-span-12 md:col-span-7">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Service Deep-Dives</span>
+        </div>
+        <h2 class="font-display text-foreground text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          Inside our most requested<br/>
+          <span class="italic text-primary">engagements.</span>
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Detailed methodologies, deliverables and outcomes for the flagship services trustee boards across the UK rely on.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- DIGITAL CAPABILITIES -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="digital" class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-6 items-end mb-14">
+      <div class="col-span-12 md:col-span-7">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Technology &amp; Delivery</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
+          Digital capabilities,<br/>
+          <span class="italic text-primary">integrated into the advisory work.</span>
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p class="text-muted-foreground text-base leading-relaxed">Where strategy work touches digital delivery, we provide the implementation capability in-house — quietly, and without the language of agency marketing.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="group bg-card border border-border hover:border-primary/40 transition-colors duration-500 fade-up">
+        <div class="relative overflow-hidden aspect-[16/10] img-zoom">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Web Design" loading="lazy" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 ring-1 ring-foreground/5"></div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-3"><span class="w-6 h-px bg-primary"></span><span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">01 · Digital</span></div>
+          <h3 class="font-display text-foreground text-lg md:text-xl leading-snug mb-3 group-hover:text-primary transition-colors">Web Design &amp; Development</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed mb-4">Considered website design and build for charities, foundations and membership bodies — accessible, content-led, and structured to support fundraising and stakeholder communication.</p>
+          <div class="flex items-center justify-between border-t border-border pt-3">
+            <span class="text-muted-foreground text-[10px] uppercase tracking-[0.25em]">Digital Practice</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" class="text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M2.5 11.5L11.5 2.5M11.5 2.5H5M11.5 2.5V9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="group bg-card border border-border hover:border-primary/40 transition-colors duration-500 fade-up" style="animation-delay:0.1s">
+        <div class="relative overflow-hidden aspect-[16/10] img-zoom">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Web Apps" loading="lazy" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 ring-1 ring-foreground/5"></div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-3"><span class="w-6 h-px bg-primary"></span><span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">02 · Delivery</span></div>
+          <h3 class="font-display text-foreground text-lg md:text-xl leading-snug mb-3 group-hover:text-primary transition-colors">Web App Development &amp; Deployment</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed mb-4">Bespoke internal tools, member portals and case-management applications. Delivered with appropriate documentation, secure hosting and a clear hand-over plan for in-house teams.</p>
+          <div class="flex items-center justify-between border-t border-border pt-3">
+            <span class="text-muted-foreground text-[10px] uppercase tracking-[0.25em]">Digital Practice</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" class="text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M2.5 11.5L11.5 2.5M11.5 2.5H5M11.5 2.5V9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6 border-t border-border pt-8">
+      <div class="col-span-12 md:col-span-4">
+        <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">How we work</span>
+      </div>
+      <ul class="col-span-12 md:col-span-8 space-y-3">
+        <li class="flex gap-3 text-muted-foreground text-sm leading-relaxed"><span class="mt-2 w-3 h-px bg-primary flex-shrink-0"></span><span>Accessibility (WCAG 2.2 AA) treated as a baseline, not an enhancement.</span></li>
+        <li class="flex gap-3 text-muted-foreground text-sm leading-relaxed"><span class="mt-2 w-3 h-px bg-primary flex-shrink-0"></span><span>UK GDPR and ICO guidance applied throughout discovery and build.</span></li>
+        <li class="flex gap-3 text-muted-foreground text-sm leading-relaxed"><span class="mt-2 w-3 h-px bg-primary flex-shrink-0"></span><span>Hand-over and documentation prioritised over vendor lock-in.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CASE STUDIES -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="case-studies" class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">Case Studies</span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-foreground mt-3 mb-6">Real Results, Real <span class="text-gradient-primary">Impact</span></h2>
+      <p class="text-muted-foreground text-lg">Eight detailed case studies with visual evidence showing extraordinary outcomes.</p>
+    </div>
+
+    <div class="space-y-6">
+      <div class="bg-card rounded-3xl overflow-hidden shadow-elevated border border-border fade-up">
+        <div class="grid lg:grid-cols-3">
+          <div class="relative h-48 lg:h-auto img-zoom">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="Hope Foundation" class="w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-foreground/50 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="text-white/70 text-[10px] font-semibold uppercase tracking-widest">Health &amp; Wellbeing</span>
+              <h3 class="text-lg font-display font-bold text-white">Hope Foundation UK</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-2 p-6">
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">The Challenge</h4><p class="text-foreground text-sm leading-relaxed">Stagnating donor base and outdated fundraising methods leading to 30% revenue decline over 3 years.</p></div>
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">Our Solution</h4><p class="text-muted-foreground text-sm leading-relaxed">Complete fundraising strategy overhaul including digital campaigns, major donor programme, and corporate partnerships pipeline.</p></div>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">£3.2M new funding</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">340% donor engagement increase</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">12,000 new regular donors</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card rounded-3xl overflow-hidden shadow-elevated border border-border fade-up" style="animation-delay:0.05s">
+        <div class="grid lg:grid-cols-3">
+          <div class="relative h-48 lg:h-auto img-zoom">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80" alt="Education for All Trust" class="w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-foreground/50 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="text-white/70 text-[10px] font-semibold uppercase tracking-widest">Education &amp; Youth</span>
+              <h3 class="text-lg font-display font-bold text-white">Education for All Trust</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-2 p-6">
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">The Challenge</h4><p class="text-foreground text-sm leading-relaxed">Rapid growth from 3 to 15 schools without adequate governance structures or strategic planning.</p></div>
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">Our Solution</h4><p class="text-muted-foreground text-sm leading-relaxed">Full governance review, strategic planning framework, and trustee training programme across all sites.</p></div>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">Outstanding Ofsted rating</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">5,000+ students reached</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">400% growth sustained</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card rounded-3xl overflow-hidden shadow-elevated border border-border fade-up" style="animation-delay:0.1s">
+        <div class="grid lg:grid-cols-3">
+          <div class="relative h-48 lg:h-auto img-zoom">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="Wildlife Trust" class="w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-foreground/50 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="text-white/70 text-[10px] font-semibold uppercase tracking-widest">Environment &amp; Conservation</span>
+              <h3 class="text-lg font-display font-bold text-white">Wildlife Trust Cornwall</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-2 p-6">
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">The Challenge</h4><p class="text-foreground text-sm leading-relaxed">Failed Heritage Lottery Fund application twice. Needed £500K for new nature reserve visitor centre.</p></div>
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">Our Solution</h4><p class="text-muted-foreground text-sm leading-relaxed">Grant writing support with funding landscape analysis, application redesign, and funder relationship management.</p></div>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">£500K HLF grant won</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">First-time success rate</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">Visitor centre built</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card rounded-3xl overflow-hidden shadow-elevated border border-border fade-up" style="animation-delay:0.15s">
+        <div class="grid lg:grid-cols-3">
+          <div class="bg-gradient-to-br from-primary to-primary-light p-8 flex flex-col justify-center">
+            <span class="text-white/70 text-xs font-semibold uppercase tracking-widest mb-2">International Development</span>
+            <h3 class="text-xl font-display font-bold text-white mb-4">Pan-African Youth Foundation</h3>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2"><span class="text-white font-semibold text-xs">3 countries compliant</span></div>
+              <div class="flex items-center gap-2"><span class="text-white font-semibold text-xs">Full FCDO approval</span></div>
+              <div class="flex items-center gap-2"><span class="text-white font-semibold text-xs">£2.5M programme funded</span></div>
+            </div>
+          </div>
+          <div class="lg:col-span-2 p-6">
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">The Challenge</h4><p class="text-foreground text-sm leading-relaxed">Complex FCDO compliance requirements for programmes across Kenya, Nigeria, and Ghana.</p></div>
+            <div class="mb-4"><h4 class="text-primary font-semibold text-xs uppercase tracking-widest mb-2">Our Solution</h4><p class="text-muted-foreground text-sm leading-relaxed">International governance framework, partner due diligence system, and cross-border compliance training.</p></div>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">3 countries compliant</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">Full FCDO approval</span></div>
+              <div class="flex items-center gap-1.5 bg-primary/5 rounded-full px-3 py-1.5"><span class="text-foreground font-semibold text-[10px]">£2.5M programme funded</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- BLOG / INSIGHTS SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="insights-section" class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 fade-up">
+      <div>
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">Insights</span>
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-foreground mt-3">Latest <span class="text-gradient-primary">Thinking</span></h2>
+        <p class="text-muted-foreground text-lg mt-3">Our knowledge hub — articles, research and policy commentary.</p>
+      </div>
+      <a href="#insights-section" class="group inline-flex items-center gap-2 text-primary font-semibold hover:underline">
+        View All
+        <svg width="18" height="18" viewBox="0 0 18 18" class="group-hover:translate-x-1 transition-transform"><path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-card rounded-2xl overflow-hidden border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up">
+        <div class="relative h-36 overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute top-2 left-2"><span class="text-[8px] font-semibold bg-primary text-white px-2 py-0.5 rounded-full">Governance</span></div>
+        </div>
+        <div class="p-4">
+          <span class="text-muted-foreground text-[10px]">28 Feb 2026 · 5 min read</span>
+          <h3 class="font-display font-bold text-foreground text-sm mt-1 group-hover:text-primary transition-colors leading-snug">Navigating the 2026 Charity Commission Regulatory Changes</h3>
+          <p class="text-muted-foreground text-xs mt-1">A comprehensive guide to the latest regulatory updates.</p>
+        </div>
+      </div>
+      <div class="bg-card rounded-2xl overflow-hidden border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.05s">
+        <div class="relative h-36 overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute top-2 left-2"><span class="text-[8px] font-semibold bg-primary text-white px-2 py-0.5 rounded-full">Fundraising</span></div>
+        </div>
+        <div class="p-4">
+          <span class="text-muted-foreground text-[10px]">15 Feb 2026 · 8 min read</span>
+          <h3 class="font-display font-bold text-foreground text-sm mt-1 group-hover:text-primary transition-colors leading-snug">The Future of Digital Fundraising in the UK Charity Sector</h3>
+          <p class="text-muted-foreground text-xs mt-1">How emerging technologies are reshaping donor engagement.</p>
+        </div>
+      </div>
+      <div class="bg-card rounded-2xl overflow-hidden border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.1s">
+        <div class="relative h-36 overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute top-2 left-2"><span class="text-[8px] font-semibold bg-primary text-white px-2 py-0.5 rounded-full">Leadership</span></div>
+        </div>
+        <div class="p-4">
+          <span class="text-muted-foreground text-[10px]">2 Feb 2026 · 6 min read</span>
+          <h3 class="font-display font-bold text-foreground text-sm mt-1 group-hover:text-primary transition-colors leading-snug">Building Resilient Charity Boards: A Trustee's Guide</h3>
+          <p class="text-muted-foreground text-xs mt-1">Essential strategies for effective boards.</p>
+        </div>
+      </div>
+      <div class="bg-card rounded-2xl overflow-hidden border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.15s">
+        <div class="relative h-36 overflow-hidden img-zoom">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute top-2 left-2"><span class="text-[8px] font-semibold bg-primary text-white px-2 py-0.5 rounded-full">Finance</span></div>
+        </div>
+        <div class="p-4">
+          <span class="text-muted-foreground text-[10px]">20 Jan 2026 · 7 min read</span>
+          <h3 class="font-display font-bold text-foreground text-sm mt-1 group-hover:text-primary transition-colors leading-snug">Charity SORP 2026: What Finance Directors Need to Know</h3>
+          <p class="text-muted-foreground text-xs mt-1">Breaking down the latest SORP updates.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-card rounded-xl p-4 border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up">
+        <div class="flex items-center gap-2 mb-2"><span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">International</span><span class="text-muted-foreground text-[9px]">10 min</span></div>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">The Complete Guide to FCDO Compliance</h3>
+        <p class="text-muted-foreground text-[10px]">Everything about due diligence and cross-border reporting.</p>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.04s">
+        <div class="flex items-center gap-2 mb-2"><span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Safeguarding</span><span class="text-muted-foreground text-[9px]">4 min</span></div>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">5 Safeguarding Red Flags Every Trustee Must Recognise</h3>
+        <p class="text-muted-foreground text-[10px]">Critical warning signs from investigations.</p>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.08s">
+        <div class="flex items-center gap-2 mb-2"><span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Strategy</span><span class="text-muted-foreground text-[9px]">9 min</span></div>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Charity Mergers: When Two Become One</h3>
+        <p class="text-muted-foreground text-[10px]">Lessons from 25+ merger processes.</p>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.12s">
+        <div class="flex items-center gap-2 mb-2"><span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Impact</span><span class="text-muted-foreground text-[9px]">6 min</span></div>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Impact Measurement That Actually Works</h3>
+        <p class="text-muted-foreground text-[10px]">Build frameworks that satisfy funders.</p>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:shadow-elevated hover:border-primary/30 transition-all duration-500 cursor-pointer group fade-up" style="animation-delay:0.16s">
+        <div class="flex items-center gap-2 mb-2"><span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Partnerships</span><span class="text-muted-foreground text-[9px]">5 min</span></div>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Corporate Partnerships: Beyond Charity of the Year</h3>
+        <p class="text-muted-foreground text-[10px]">Strategic long-term partnerships.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- AWARDS SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="awards" class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">Awards &amp; Recognition</span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-foreground mt-3 mb-6">24 Awards, 20 <span class="text-gradient-primary">Certifications</span></h2>
+      <p class="text-muted-foreground text-lg">The most decorated charity consultancy in the United Kingdom.</p>
+    </div>
+
+    <div class="relative rounded-3xl overflow-hidden mb-16 h-64 md:h-80 fade-up">
+      <img src="https://images.unsplash.com/photo-1555181126-cf46a37b4b23?auto=format&fit=crop&w=1600&q=80" alt="Awards" class="w-full h-full object-cover" loading="lazy"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent"></div>
+      <div class="absolute inset-0 flex items-center p-12">
+        <div>
+          <p class="text-accent font-semibold text-sm mb-2">Since 2010</p>
+          <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-3">24 Industry Awards</h3>
+          <p class="text-white/70 text-lg max-w-md">Recognised across governance, fundraising, digital, safeguarding, and social impact.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-16" id="awards-grid">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="bg-card rounded-3xl p-8 md:p-10 border border-border shadow-card fade-up">
+      <h3 class="text-2xl font-display font-bold text-foreground mb-8 text-center">20 Certifications &amp; Accreditations</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">ISO 9001:2015 Quality Management</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Cyber Essentials Plus Certified</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Living Wage Employer</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">B Corp Pending Certification</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Disability Confident Employer L2</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Carbon Neutral (PAS 2060)</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">NCVO Quality Standards Assured</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Institute of Fundraising Member</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Governance Institute Accredited</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">ACEVO Membership Organisation</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">ICO Registration Compliant</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Investors in People Silver</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Armed Forces Covenant Signatory</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Social Enterprise Mark Holder</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Good Finance Accredited Advisor</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">CIPD Approved Training Centre</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Fundraising Regulator Registered</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Data Protection Practitioner Cert.</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Modern Slavery Statement Published</span></div>
+        <div class="flex items-center gap-2 bg-secondary rounded-lg px-4 py-3"><span class="text-primary flex-shrink-0">✓</span><span class="text-foreground font-medium text-xs">Anti-Bribery ISO 37001 Aligned</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- EVENTS SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="events" class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">Events &amp; Training</span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-foreground mt-3 mb-6">Upcoming <span class="text-gradient-primary">Events</span></h2>
+      <p class="text-muted-foreground text-lg">Expertly curated events, workshops, and training sessions for 2026.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+      <div class="relative rounded-2xl overflow-hidden h-44 group img-zoom fade-up">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Conference" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Annual Conference</p><p class="text-white/60 text-[10px]">500+ Attendees</p></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-44 group img-zoom fade-up" style="animation-delay:0.05s">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=80" alt="Keynote" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Keynote Sessions</p><p class="text-white/60 text-[10px]">20+ Speakers</p></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-44 group img-zoom fade-up" style="animation-delay:0.1s">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Gala" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Gala Dinner</p><p class="text-white/60 text-[10px]">£2M+ Raised</p></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-44 group img-zoom fade-up" style="animation-delay:0.15s">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="Workshop" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Workshops</p><p class="text-white/60 text-[10px]">150+ Sessions</p></div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-card rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group fade-up">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">📚</div>
+          <span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Workshop</span>
+        </div>
+        <p class="text-primary text-[10px] font-semibold mb-1">22 Mar 2026</p>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Charity Governance Masterclass 2026</h3>
+        <p class="text-muted-foreground text-[10px] leading-relaxed mb-2">Intensive full-day workshop covering latest Charity Commission requirements.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-muted-foreground text-[9px]">📍 London, Covent Garden</span>
+          <span class="text-[9px] font-semibold text-accent">12 spots left</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group fade-up" style="animation-delay:0.04s">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">🏆</div>
+          <span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Conference</span>
+        </div>
+        <p class="text-primary text-[10px] font-semibold mb-1">5 Apr 2026</p>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Digital Fundraising Summit</h3>
+        <p class="text-muted-foreground text-[10px] leading-relaxed mb-2">Join 200+ charity leaders to explore cutting-edge digital fundraising strategies.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-muted-foreground text-[9px]">📍 Manchester</span>
+          <span class="text-[9px] font-semibold text-accent">50 spots left</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group fade-up" style="animation-delay:0.08s">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">💻</div>
+          <span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Online</span>
+        </div>
+        <p class="text-primary text-[10px] font-semibold mb-1">18 Apr 2026</p>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Grant Writing Bootcamp</h3>
+        <p class="text-muted-foreground text-[10px] leading-relaxed mb-2">Practical, hands-on training for compelling grant applications.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-muted-foreground text-[9px]">📍 Virtual (Zoom)</span>
+          <span class="text-[9px] font-semibold text-accent">25 spots left</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group fade-up" style="animation-delay:0.12s">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">🎤</div>
+          <span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Networking</span>
+        </div>
+        <p class="text-primary text-[10px] font-semibold mb-1">10 May 2026</p>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Charity Leaders Roundtable</h3>
+        <p class="text-muted-foreground text-[10px] leading-relaxed mb-2">Exclusive gathering of 30 charity CEOs and directors.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-muted-foreground text-[9px]">📍 Birmingham</span>
+          <span class="text-[9px] font-semibold text-accent">8 spots left</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group fade-up" style="animation-delay:0.16s">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">🏆</div>
+          <span class="text-[9px] font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Summit</span>
+        </div>
+        <p class="text-primary text-[10px] font-semibold mb-1">19 Sep 2026</p>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-1 group-hover:text-primary transition-colors">Annual Charity Sector Summit</h3>
+        <p class="text-muted-foreground text-[10px] leading-relaxed mb-2">Our flagship annual event — 500+ professionals, 2 days.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-muted-foreground text-[9px]">📍 London ExCeL</span>
+          <span class="text-[9px] font-semibold text-accent">200 spots left</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CAREERS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="careers" class="py-24 md:py-32 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-12 fade-up">
+      <span class="text-primary font-semibold text-sm uppercase tracking-widest">Careers</span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-foreground mt-3 mb-6">Join Our <span class="text-gradient-primary">Team</span></h2>
+      <p class="text-muted-foreground text-lg">8 open roles across governance, fundraising, digital, and impact.</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mb-12">
+      <div class="relative rounded-2xl overflow-hidden h-40 md:h-52 group img-zoom fade-up">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Office" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Our Modern Office</p><p class="text-white/60 text-[10px]">London HQ</p></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-40 md:h-52 group img-zoom fade-up" style="animation-delay:0.05s">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Collaborative Team</p><p class="text-white/60 text-[10px]">45+ Experts</p></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-40 md:h-52 group img-zoom fade-up" style="animation-delay:0.1s">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80" alt="Workshop" class="w-full h-full object-cover" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent"></div>
+        <div class="absolute bottom-3 left-3"><p class="text-white font-display font-bold text-sm">Innovation Culture</p><p class="text-white/60 text-[10px]">Always Learning</p></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-3 mb-12">
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up"><p class="text-2xl mb-1">🏥</p><p class="text-foreground font-semibold text-[10px]">Private Healthcare</p></div>
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up" style="animation-delay:0.05s"><p class="text-2xl mb-1">🎓</p><p class="text-foreground font-semibold text-[10px]">£2,500 CPD Budget</p></div>
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up" style="animation-delay:0.1s"><p class="text-2xl mb-1">☕</p><p class="text-foreground font-semibold text-[10px]">Flexible Working</p></div>
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up" style="animation-delay:0.15s"><p class="text-2xl mb-1">🌍</p><p class="text-foreground font-semibold text-[10px]">25 Days Holiday</p></div>
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up" style="animation-delay:0.2s"><p class="text-2xl mb-1">👥</p><p class="text-foreground font-semibold text-[10px]">Mentorship Programme</p></div>
+      <div class="bg-primary/5 rounded-xl p-3 text-center fade-up" style="animation-delay:0.25s"><p class="text-2xl mb-1">💼</p><p class="text-foreground font-semibold text-[10px]">Pension 8% Match</p></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Senior Governance Consultant</h3><p class="text-primary text-[10px] font-semibold">Governance &amp; Compliance</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 London / Hybrid</span>
+          <span>£ £55K–£70K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up" style="animation-delay:0.04s">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Fundraising Strategy Manager</h3><p class="text-primary text-[10px] font-semibold">Fundraising</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 Manchester / Hybrid</span>
+          <span>£ £48K–£60K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up" style="animation-delay:0.08s">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Digital Transformation Consultant</h3><p class="text-primary text-[10px] font-semibold">Digital</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 London / Remote</span>
+          <span>£ £50K–£65K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up" style="animation-delay:0.12s">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Impact Analyst</h3><p class="text-primary text-[10px] font-semibold">Impact &amp; Evaluation</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 Birmingham / Hybrid</span>
+          <span>£ £38K–£48K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up" style="animation-delay:0.16s">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Grant Writer</h3><p class="text-primary text-[10px] font-semibold">Bids &amp; Grants</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 Remote UK</span>
+          <span>£ £35K–£45K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+      <div class="bg-card rounded-xl p-5 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-500 group cursor-pointer fade-up" style="animation-delay:0.2s">
+        <div class="flex items-start justify-between mb-2">
+          <div><h3 class="font-display font-bold text-foreground text-sm group-hover:text-primary transition-colors">Junior Consultant — Graduate Programme</h3><p class="text-primary text-[10px] font-semibold">All Departments</p></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex flex-wrap gap-3 text-muted-foreground text-[10px]">
+          <span>📍 London</span>
+          <span>£ £30K–£35K</span>
+          <span>⏰ Full-time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- FAQ SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="faq" class="py-24 md:py-32" style="background: hsl(var(--secondary))">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-12 gap-6 items-end mb-14">
+      <div class="col-span-12 md:col-span-7">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[11px] uppercase tracking-[0.3em]">Frequently asked</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
+          Questions we are<br/>
+          <span class="italic text-primary">most often asked.</span>
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p class="text-muted-foreground text-base leading-relaxed">If a question is not answered here, please write to us. We would rather have a direct exchange than restate ourselves in marketing language.</p>
+      </div>
+    </div>
+
+    <div class="max-w-3xl border-t border-border">
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          Who do you typically work with?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">Registered charities, foundations and non-profit organisations operating in the United Kingdom. We work with both small and larger organisations, and we are equally happy to take on a short, scoped piece of work as a longer engagement.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          How does an engagement usually begin?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">With a short, written scope. We do not begin work without a clear statement of what is being asked, what is in and out of scope, and what the client should expect to receive at the end.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          Are you regulated?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">We are a UK CIC registered at Companies House and registered with the Information Commissioner&rsquo;s Office (ICO) for data protection. We are not a regulated profession in the sense that solicitors and accountants are; where engagements touch regulated work, we make that distinction clear and recommend appropriate professional advice.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          How is fee work structured?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">Most engagements are quoted as a fixed fee against a written scope. Where a longer programme of work is appropriate, we will set out the basis on which fees are calculated in advance. We do not take commissions or revenue-share from any third-party vendor.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          Do you sub-contract any of the work?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">Engagements are led and delivered by the senior team named in the proposal. Where additional specialist input is appropriate (for example, charity law), we name the third party in advance and only proceed with the client&rsquo;s consent.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          How do you handle confidentiality and data?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">All engagements are covered by a written confidentiality agreement. We are ICO-registered and follow UK GDPR throughout, including in any digital work. We do not use client material for marketing or case studies without explicit written consent.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          Can you help with website or internal tools?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">Yes — where there is a clear advisory rationale, our digital practice provides web design, web development and bespoke internal tools. We treat accessibility (WCAG 2.2 AA) as a baseline and prioritise hand-over and documentation over vendor lock-in.</div>
+      </details>
+      <details class="group border-b border-border fade-up">
+        <summary class="cursor-pointer py-5 font-display text-foreground text-base md:text-lg flex items-center justify-between list-none">
+          How do we start a conversation?
+          <span class="text-primary text-xl faq-icon transition-transform duration-300">+</span>
+        </summary>
+        <div class="pb-6 pr-8 text-muted-foreground text-sm md:text-base leading-relaxed">Use the contact form on this page or email the address in the footer. An initial conversation is at no cost and carries no obligation; if there is no suitable engagement, we will say so.</div>
+      </details>
+      <div class="pt-8">
+        <a href="#contact" class="group inline-flex items-center gap-2 text-foreground text-[11px] font-semibold uppercase tracking-[0.25em] border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors">
+          Read the full FAQ
+          <svg width="10" height="10" viewBox="0 0 10 10" class="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CTA SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="py-24 md:py-32 relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80" alt="" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-hero-gradient opacity-90"></div>
+  </div>
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/5 blur-3xl"></div>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center max-w-4xl mx-auto fade-up">
+      <span class="text-white/60 font-semibold text-sm uppercase tracking-widest mb-4 block">Take The First Step</span>
+      <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-tight">Ready to Transform Your Charity&rsquo;s Future?</h2>
+      <p class="text-white/80 text-lg md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto">Join over 500 UK charities that have partnered with Crescent Covenant to achieve extraordinary impact.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-10 max-w-4xl mx-auto">
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2"><span class="text-accent text-xs flex-shrink-0">✓</span><span class="text-white/90 text-[10px] font-medium">Free 60-minute initial consultation</span></div>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2"><span class="text-accent text-xs flex-shrink-0">✓</span><span class="text-white/90 text-[10px] font-medium">No-obligation strategic assessment</span></div>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2"><span class="text-accent text-xs flex-shrink-0">✓</span><span class="text-white/90 text-[10px] font-medium">Bespoke proposal within 48 hours</span></div>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2"><span class="text-accent text-xs flex-shrink-0">✓</span><span class="text-white/90 text-[10px] font-medium">ISO 9001 certified delivery</span></div>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2"><span class="text-accent text-xs flex-shrink-0">✓</span><span class="text-white/90 text-[10px] font-medium">98% client satisfaction rate</span></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        <a href="#contact" class="group inline-flex items-center gap-3 bg-white text-primary px-10 py-4 rounded-full font-semibold text-lg hover:shadow-elevated transition-all animate-pulse-glow">
+          Book Free Consultation
+          <svg width="20" height="20" viewBox="0 0 20 20" class="group-hover:translate-x-1 transition-transform"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+        <a href="tel:+442079460958" class="inline-flex items-center gap-3 border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition-all">
+          📞 Call Us Now
+        </a>
+        <a href="mailto:hello@crescentcovenant.co.uk" class="inline-flex items-center gap-3 border-2 border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all">
+          ✉ Email Us
+        </a>
+      </div>
+      <p class="text-white/50 text-sm">Available Monday – Friday, 9:00 AM – 6:00 PM GMT · Response within 24 hours guaranteed</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CONTACT SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="contact" class="relative py-24 md:py-32 bg-background text-foreground overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=2000&q=80" alt="" aria-hidden="true" class="absolute right-0 top-0 hidden h-full w-5/12 object-cover opacity-10 lg:block"/>
+  <div class="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70"></div>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mb-14">
+      <div class="md:col-span-7">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-primary"></span>
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.3em]">Contact</span>
+        </div>
+        <h2 class="font-display text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
+          Begin a conversation<br/>
+          <span class="italic text-primary">in writing.</span>
+        </h2>
+      </div>
+      <div class="md:col-span-5">
+        <p class="text-muted-foreground text-base leading-relaxed">An initial conversation carries no cost and no obligation. If we are not the right firm for your question, we will say so directly and, where helpful, suggest someone better placed.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-5 fade-up">
+        <ul class="space-y-5 border-t border-border pt-8">
+          <li class="flex items-start gap-4">
+            <span class="text-primary mt-1">📍</span>
+            <p class="text-foreground text-sm md:text-base">London, United Kingdom</p>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="text-primary mt-1">📞</span>
+            <p class="text-foreground text-sm md:text-base">+44 (0)20 7946 0958</p>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="text-primary mt-1">✉</span>
+            <p class="text-foreground text-sm md:text-base">hello@crescentcovenant.co.uk</p>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="text-primary mt-1">⏰</span>
+            <p class="text-foreground text-sm md:text-base">Mon – Fri, 9:00 – 18:00 GMT</p>
+          </li>
+        </ul>
+        <div class="mt-10 border-t border-border pt-8">
+          <span class="text-primary font-semibold text-[11px] uppercase tracking-[0.3em] block mb-4">What to expect</span>
+          <p class="text-muted-foreground text-sm leading-relaxed">A written response within two working days, from the partner most relevant to your question. If a meeting is appropriate, we will suggest a small number of times rather than ask you to navigate a calendar tool.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 fade-up" style="animation-delay:0.15s">
+        <div id="contact-form-wrap">
+          <form id="contact-form" class="bg-secondary border border-border p-5 sm:p-8 md:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="text-foreground font-semibold text-[10px] uppercase tracking-[0.25em] mb-2 block">Your name</label>
+                <input type="text" required class="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-primary transition-colors"/>
+              </div>
+              <div>
+                <label class="text-foreground font-semibold text-[10px] uppercase tracking-[0.25em] mb-2 block">Email address</label>
+                <input type="email" required class="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-primary transition-colors"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="text-foreground font-semibold text-[10px] uppercase tracking-[0.25em] mb-2 block">Organisation</label>
+                <input type="text" class="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-primary transition-colors"/>
+              </div>
+              <div>
+                <label class="text-foreground font-semibold text-[10px] uppercase tracking-[0.25em] mb-2 block">Role</label>
+                <input type="text" class="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-primary transition-colors" placeholder="e.g. Chair of Trustees"/>
+              </div>
+            </div>
+            <div class="mb-6">
+              <label class="text-foreground font-semibold text-[10px] uppercase tracking-[0.25em] mb-2 block">A brief description of the question</label>
+              <textarea rows="5" required class="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-primary transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit" class="group inline-flex items-center gap-3 bg-primary text-white px-6 sm:px-7 py-4 font-semibold text-xs uppercase tracking-[0.25em] hover:opacity-90 transition-opacity">
+              Send message
+              <svg width="14" height="14" viewBox="0 0 14 14" class="group-hover:translate-x-0.5 transition-transform"><path d="M2 12l10-5-10-5v4l6 1-6 1v4z" fill="currentColor"/></svg>
+            </button>
+            <p class="text-muted-foreground text-xs mt-4">Submissions are handled in line with our privacy notice. We will not share your details with any third party.</p>
+          </form>
+        </div>
+        <div id="contact-success" class="hidden bg-secondary border border-border p-6 sm:p-8 md:p-12">
+          <div class="w-10 h-10 border border-primary flex items-center justify-center mb-5">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 12l10-5-10-5v4l6 1-6 1v4z" fill="hsl(var(--primary))"/></svg>
+          </div>
+          <h3 class="font-display text-foreground text-2xl mb-3">Message received</h3>
+          <p class="text-muted-foreground text-sm md:text-base leading-relaxed">Thank you. A partner will be in touch within two working days. Your details will not be added to any mailing list.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<footer class="bg-foreground text-white">
+  <div class="container mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-6">
+          <svg viewBox="0 0 40 40" fill="none" class="w-8 h-8">
+            <path d="M20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C24.5 36 28.5 34.1 31.4 31.1C29.1 31.6 26.6 31.2 24.4 29.8C18.9 26.4 17.1 19.1 20.5 13.6C22.2 10.8 24.9 9 27.9 8.3C25.5 5.7 22.9 4 20 4Z" fill="white"/>
+            <path d="M31.4 31.1C33.5 28.8 35 25.6 35 22C35 15.4 30.3 9.9 24 8.4C24 8.4 25 9.8 25 11C25 14.5 22.5 18 18.5 18C17.5 18 16.5 17.8 15.6 17.4C15.2 19.5 15.5 21.8 16.7 23.8C20.1 29.3 27.5 31.1 33 27.7C32.5 28.9 31.4 31.1 31.4 31.1Z" fill="hsl(var(--accent))"/>
+          </svg>
+          <div>
+            <span class="font-display font-bold text-white text-base tracking-tight leading-none block">Crescent Covenant</span>
+            <span class="text-white/50 text-[10px] uppercase tracking-[0.25em] font-medium">CIC · Charity Advisory</span>
+          </div>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed mb-5">An independent charity consultancy working quietly with UK trustees and senior teams on strategy, governance, funding and operating model.</p>
+        <p class="text-white/40 text-xs uppercase tracking-widest">London · United Kingdom</p>
+      </div>
+
+      <div>
+        <p class="text-white/40 text-[10px] font-semibold uppercase tracking-[0.35em] mb-5">Practice</p>
+        <ul class="space-y-3">
+          <li><a href="#services" class="text-white/70 text-sm hover:text-white transition-colors">Governance Reviews</a></li>
+          <li><a href="#services" class="text-white/70 text-sm hover:text-white transition-colors">Strategic Planning</a></li>
+          <li><a href="#services" class="text-white/70 text-sm hover:text-white transition-colors">Funding Strategy</a></li>
+          <li><a href="#services" class="text-white/70 text-sm hover:text-white transition-colors">Impact Measurement</a></li>
+          <li><a href="#digital" class="text-white/70 text-sm hover:text-white transition-colors">Digital Capabilities</a></li>
+          <li><a href="#services" class="text-white/70 text-sm hover:text-white transition-colors">Crisis Management</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-white/40 text-[10px] font-semibold uppercase tracking-[0.35em] mb-5">The Firm</p>
+        <ul class="space-y-3">
+          <li><a href="#about" class="text-white/70 text-sm hover:text-white transition-colors">About the firm</a></li>
+          <li><a href="#insights-section" class="text-white/70 text-sm hover:text-white transition-colors">Knowledge Hub</a></li>
+          <li><a href="#case-studies" class="text-white/70 text-sm hover:text-white transition-colors">Case Studies</a></li>
+          <li><a href="#events" class="text-white/70 text-sm hover:text-white transition-colors">Events &amp; Training</a></li>
+          <li><a href="#awards" class="text-white/70 text-sm hover:text-white transition-colors">Awards &amp; Recognition</a></li>
+          <li><a href="#careers" class="text-white/70 text-sm hover:text-white transition-colors">Careers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-white/40 text-[10px] font-semibold uppercase tracking-[0.35em] mb-5">Contact</p>
+        <ul class="space-y-3 mb-6">
+          <li class="text-white/70 text-sm">+44 (0)20 7946 0958</li>
+          <li class="text-white/70 text-sm">hello@crescentcovenant.co.uk</li>
+          <li class="text-white/70 text-sm">Mon – Fri, 9:00 – 18:00 GMT</li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-white/20 text-white text-[11px] font-semibold uppercase tracking-[0.2em] px-5 py-3 hover:bg-white/10 transition-colors">
+          Begin a conversation ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-6 text-white/40 text-xs">
+        <span>&copy; 2026 Crescent Covenant CIC. All rights reserved.</span>
+        <a href="#" class="hover:text-white/70 transition-colors">Privacy Notice</a>
+        <a href="#" class="hover:text-white/70 transition-colors">Terms of Engagement</a>
+        <a href="#" class="hover:text-white/70 transition-colors">Accessibility</a>
+        <a href="#" class="hover:text-white/70 transition-colors">Cookies</a>
+      </div>
+      <p class="text-white/30 text-xs">Registered in England &amp; Wales · Company number pending · ICO registration ZB123456</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<script>
+
+// ─── Navbar scroll state ──────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+// ─── Left Drawer ──────────────────────────────────────────────────
+const drawerBtn = document.getElementById('drawer-btn');
+const drawerClose = document.getElementById('drawer-close');
+const leftDrawer = document.getElementById('left-drawer');
+const drawerOverlay = document.getElementById('drawer-overlay');
+
+function openDrawer() {
+  leftDrawer.classList.add('open');
+  drawerOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  leftDrawer.classList.remove('open');
+  drawerOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+drawerBtn && drawerBtn.addEventListener('click', openDrawer);
+drawerClose && drawerClose.addEventListener('click', closeDrawer);
+drawerOverlay && drawerOverlay.addEventListener('click', closeDrawer);
+
+function toggleDrawerSub(id) {
+  const el = document.getElementById(id);
+  const icon = document.getElementById(id + '-icon');
+  if (!el) return;
+  el.classList.toggle('open');
+  if (icon) icon.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ─── Mobile Menu ──────────────────────────────────────────────────
+const mobileBtn = document.getElementById('mobile-btn');
+const mobileClose = document.getElementById('mobile-close');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function openMobile() {
+  mobileMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+mobileBtn && mobileBtn.addEventListener('click', openMobile);
+mobileClose && mobileClose.addEventListener('click', closeMobile);
+
+function toggleMobileSub(id) {
+  const el = document.getElementById(id);
+  const icon = document.getElementById(id + '-icon');
+  if (!el) return;
+  el.classList.toggle('open');
+  if (icon) icon.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ─── Intersection Observer for fade-up animations ─────────────────
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '-60px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+// Hero elements animate immediately
+document.querySelectorAll('.fade-up').forEach((el, i) => {
+  const delay = el.style.animationDelay || '0s';
+  if (!el.closest('section') || el.closest('section').tagName === 'SECTION') {
+    // Will be handled by observer
+  }
+});
+
+// Force hero animations
+setTimeout(() => {
+  document.querySelectorAll('section:first-of-type .fade-up, section:nth-of-type(1) .fade-up').forEach(el => {
+    el.classList.add('visible');
+  });
+}, 100);
+
+// ─── Contact form ─────────────────────────────────────────────────
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('contact-success').classList.remove('hidden');
+  });
+}
+
+// ─── Counter animation ────────────────────────────────────────────
+const counterData = [
+  { value: 168, suffix: 'k', label: 'Registered charities in England & Wales', context: 'The advisory population we write our work against — village halls to national institutions.', source: 'Charity Commission · Register of Charities, 2025', methodology: 'Counted as live registrations on the public Register at 31 March 2025.' },
+  { value: 94, prefix: '£', suffix: 'bn', label: 'Combined annual sector income', context: 'Gross income across the registered base — the system we are advising into.', source: 'NCVO · UK Civil Society Almanac, 2025 edition.', methodology: 'Aggregated from the most recent filed Annual Returns.' },
+  { value: 1, suffix: ' in 8', label: 'Charities with reserves below three months', context: 'Operating-model and funding-mix exposure — the most common risk we are asked to review.', source: 'Pro Bono Economics · Charity Sector Tracker, 2025.', methodology: 'Sample of 600 charity finance leads.' },
+  { value: 73, suffix: '%', label: 'Trustees citing strategy as their primary concern', context: 'Reported pressure on long-range planning, beyond compliance and finance.', source: 'Charity Governance Code · Trustee survey, 2024.', methodology: 'Multi-select board-priority survey, n=1,140.' },
+  { value: 12, suffix: ' wks', label: 'Typical strategy review duration', context: 'End-to-end engagement length — diagnostic through to board-approved direction.', source: 'Crescent Covenant · Practice operating data, 2022–2025.', methodology: 'Mean elapsed weeks across the last 38 strategy review engagements.' },
+  { value: 38, suffix: '', label: 'Strategy reviews completed since 2022', context: 'Working volume across our advisory practices — small, senior, deliberate.', source: 'Crescent Covenant · Practice register, internal.', methodology: 'Counted as engagements with a signed scope and a board-presented final report.' },
+];
+
+const grid = document.getElementById('counter-grid');
+if (grid) {
+  counterData.forEach((d, i) => {
+    const div = document.createElement('div');
+    div.className = 'bg-background flex flex-col';
+    div.innerHTML = `
+      <div class="p-6 md:p-7 flex-1">
+        <span class="text-muted-foreground text-[10px] uppercase tracking-[0.3em] block mb-4">Exhibit ${String(i+1).padStart(2,'0')}</span>
+        <div class="counter-display font-display text-foreground text-5xl md:text-6xl leading-none tracking-tight tabular-nums">
+          ${d.prefix||''}0${d.suffix||''}
+        </div>
+        <p class="text-foreground font-semibold text-[11px] uppercase tracking-[0.22em] mt-5">${d.label}</p>
+        <p class="text-muted-foreground text-sm leading-relaxed mt-3">${d.context}</p>
+      </div>
+      <button class="footnote-toggle flex items-center justify-between gap-3 px-6 md:px-7 py-3 border-t border-border hover:bg-muted/40 transition-colors w-full" onclick="toggleFootnote(${i})">
+        <span class="text-foreground text-[10px] uppercase tracking-[0.3em] font-semibold" id="footnote-btn-${i}">Source &amp; methodology</span>
+        <span class="text-primary text-base" id="footnote-icon-${i}">+</span>
+      </button>
+      <div id="footnote-panel-${i}" class="footnote-panel border-t border-border bg-muted/30">
+        <div class="px-6 md:px-7 py-5 space-y-3">
+          <div><span class="text-foreground text-[10px] uppercase tracking-[0.25em] font-semibold block mb-1">Source</span><p class="text-muted-foreground text-xs leading-relaxed">${d.source}</p></div>
+          <div><span class="text-foreground text-[10px] uppercase tracking-[0.25em] font-semibold block mb-1">Methodology</span><p class="text-muted-foreground text-xs leading-relaxed">${d.methodology}</p></div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+
+  // Animate counters when visible
+  const counterSection = grid.closest('section');
+  let countersAnimated = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !countersAnimated) {
+      countersAnimated = true;
+      counterData.forEach((d, i) => {
+        const el = grid.children[i].querySelector('.counter-display');
+        if (!el) return;
+        const duration = 1400;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1-t, 3);
+          const current = d.value * eased;
+          const fmt = current.toLocaleString('en-GB', {minimumFractionDigits:0, maximumFractionDigits:0});
+          el.textContent = (d.prefix||'') + fmt + (d.suffix||'');
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+  }, { threshold: 0.2 });
+  counterSection && counterObserver.observe(counterSection);
+}
+
+function toggleFootnote(i) {
+  const panel = document.getElementById('footnote-panel-' + i);
+  const icon = document.getElementById('footnote-icon-' + i);
+  const btn = document.getElementById('footnote-btn-' + i);
+  panel.classList.toggle('open');
+  icon.textContent = panel.classList.contains('open') ? '−' : '+';
+  btn.textContent = panel.classList.contains('open') ? 'Hide footnote' : 'Source & methodology';
+}
+
+// ─── Services Grid ─────────────────────────────────────────────────
+const servicesData = [
+  { title: 'Charity Governance Reviews', category: 'Governance', desc: 'Independent assessment against Charity Commission CC3, evaluating board effectiveness, decisions, conflicts and constitutional compliance.', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Regulatory Compliance Audits', category: 'Compliance', desc: 'Full audits covering Charity Commission, GDPR, Fundraising Regulator and safeguarding standards — with remediation roadmaps.', img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Strategic Planning & Transformation', category: 'Strategy', desc: 'Environmental scanning, stakeholder consultation, theory-of-change development and costed implementation roadmaps.', img: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Major Donor Fundraising', category: 'Fundraising', desc: 'Major-donor programmes spanning prospect research, cultivation, ask frameworks and long-term stewardship for transformational gifts.', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Impact Measurement & Evaluation', category: 'Impact', desc: 'Bespoke frameworks using logic models, theories of change and validated outcome measures — with M&E capability transfer.', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Trustee Recruitment & Training', category: 'Governance', desc: 'Skills-based recruitment, tailored induction, ongoing CPD and board-effectiveness reviews to lift governance quality.', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Digital & CRM Implementation', category: 'Digital', desc: 'Digital-first strategies and CRM (Salesforce NPSP, Beacon, Donorfy) for streamlined operations and donor management.', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Safeguarding Policy & Training', category: 'Safeguarding', desc: 'Comprehensive safeguarding policies, procedures and training compliant with Charity Commission guidance.', img: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80' },
+  { title: 'International Development Advisory', category: 'International', desc: 'FCDO compliance, partner due diligence, safeguarding and cross-border governance for UK INGOs.', img: 'https://images.unsplash.com/photo-1591451713927-d3cade5ba0de?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Financial Strategy & Planning', category: 'Finance', desc: 'Reserves policies, investment strategies, income diversification and multi-year forecasting aligned with Charity SORP standards.', img: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Charity Mergers & Collaborations', category: 'Strategy', desc: 'Guide charities through mergers, due diligence, stakeholder management, legal structuring and post-merger integration.', img: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80' },
+  { title: 'Corporate Partnerships', category: 'Partnerships', desc: 'Strategic corporate partnerships including cause-related marketing, employee engagement and Charity of the Year pitches.', img: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80' },
+];
+
+const servicesGrid = document.getElementById('services-grid');
+if (servicesGrid) {
+  servicesData.forEach((s, i) => {
+    const article = document.createElement('article');
+    article.className = 'group bg-card border border-border hover:border-primary/40 transition-colors duration-500 fade-up';
+    article.style.animationDelay = Math.min(i * 0.04, 0.6) + 's';
+    article.innerHTML = `
+      <div class="relative overflow-hidden aspect-[16/10] img-zoom">
+        <img src="${s.img}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700"/>
+        <div class="absolute inset-0 ring-1 ring-foreground/5"></div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-6 h-px bg-primary"></span>
+          <span class="text-foreground font-semibold text-[10px] uppercase tracking-[0.3em]">${String(i+1).padStart(2,'0')} · ${s.category}</span>
+        </div>
+        <h3 class="font-display text-foreground text-lg md:text-xl leading-snug mb-3 group-hover:text-primary transition-colors">${s.title}</h3>
+        <p class="text-muted-foreground text-sm leading-relaxed mb-4">${s.desc}</p>
+        <div class="flex items-center justify-between border-t border-border pt-3">
+          <span class="text-muted-foreground text-[10px] uppercase tracking-[0.25em]">${s.category} Practice</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" class="text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"><path d="M2.5 11.5L11.5 2.5M11.5 2.5H5M11.5 2.5V9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    `;
+    servicesGrid.appendChild(article);
+  });
+  document.querySelectorAll('#services-grid .fade-up').forEach(el => fadeObserver.observe(el));
+}
+
+// ─── Awards Grid ──────────────────────────────────────────────────
+const awardsData = [
+  { year: '2026', title: 'UK Charity Consultancy of the Year', org: 'Third Sector Awards' },
+  { year: '2026', title: 'Best Strategic Advisory Firm', org: 'Charity Times Awards' },
+  { year: '2025', title: 'Best Governance Advisory Practice', org: 'Governance Institute UK' },
+  { year: '2025', title: 'Excellence in Fundraising Consultancy', org: 'Institute of Fundraising' },
+  { year: '2025', title: 'Innovation in Charity Technology', org: 'Charity Digital Awards' },
+  { year: '2025', title: 'Outstanding Client Service Award', org: 'NCVO Partnership Awards' },
+  { year: '2024', title: 'Consultancy Firm of the Year', org: 'Civil Society Awards' },
+  { year: '2024', title: 'Safeguarding Excellence Award', org: 'Charity Governance Alliance' },
+  { year: '2024', title: 'Best Impact Measurement Practice', org: 'NPC Impact Awards' },
+  { year: '2024', title: 'Social Enterprise Advisory Award', org: 'Social Enterprise UK' },
+  { year: '2023', title: 'Best Pro-Bono Programme', org: 'LawWorks Charity Awards' },
+  { year: '2023', title: 'Best Training Programme', org: 'CIPD Learning Awards' },
+  { year: '2023', title: 'Digital Transformation Award', org: 'TPXimpact Sector Awards' },
+  { year: '2023', title: 'International Development Advisory', org: 'Bond Innovation Awards' },
+  { year: '2022', title: 'Best Merger Advisory Service', org: 'Charity Finance Group' },
+  { year: '2022', title: 'Thought Leadership Award', org: 'Stanford Social Innovation Review' },
+  { year: '2022', title: 'ESG Advisory Excellence', org: 'Carbon Trust Awards' },
+  { year: '2021', title: 'Best Charity Finance Advisory', org: 'ICAEW Awards' },
+  { year: '2021', title: 'Heritage Sector Advisory Award', org: 'Heritage Alliance Awards' },
+  { year: '2021', title: 'Health Charity Impact Award', org: 'NHS Charities Together' },
+  { year: '2020', title: 'Youth & Education Advisory', org: 'Children in Need Awards' },
+  { year: '2020', title: 'Community Resilience Award', org: 'National Lottery Awards' },
+  { year: '2019', title: 'Emerging Consultancy of the Year', org: 'Third Sector Awards' },
+  { year: '2019', title: 'Best Volunteer Strategy Advisory', org: 'Volunteering England Awards' },
+];
+
+const awardsGrid = document.getElementById('awards-grid');
+if (awardsGrid) {
+  awardsData.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'bg-card rounded-xl p-4 border border-border hover:border-accent/30 hover:shadow-elevated transition-all duration-500 flex gap-3 items-start fade-up';
+    div.style.animationDelay = Math.min(i * 0.03, 0.5) + 's';
+    div.innerHTML = `
+      <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+        <span class="text-accent text-base">🏆</span>
+      </div>
+      <div>
+        <span class="text-primary text-[10px] font-semibold">${a.year}</span>
+        <h3 class="font-display font-bold text-foreground text-xs leading-snug mb-0.5">${a.title}</h3>
+        <p class="text-muted-foreground text-[10px]">${a.org}</p>
+      </div>
+    `;
+    awardsGrid.appendChild(div);
+  });
+  document.querySelectorAll('#awards-grid .fade-up').forEach(el => fadeObserver.observe(el));
+}
+
+// ─── Directory search ─────────────────────────────────────────────
+// (Already inline in HTML if needed — basic filtering)
+
+// ─── Smooth scroll for anchor links ──────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80; // navbar height
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ─── Close mega menu on outside click ────────────────────────────
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.nav-item') && !e.target.closest('.mega-menu')) {
+    document.querySelectorAll('.mega-menu').forEach(m => {
+      m.style.opacity = '';
+      m.style.visibility = '';
+    });
+  }
+});
+
+// ─── Escape key closes drawer/mobile ─────────────────────────────
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeDrawer();
+    closeMobile();
+  }
+});
+</script>
+
+</body>
+</html>
